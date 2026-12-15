@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Project Risk Register: Record Dependencies</title>
+<meta name="description" content="Record shared dependencies in a fictional AI project risk register, merging two risk entries into one owned item with a filled register and a closure test.">
+<link rel="canonical" href="https://ai-project-risk-register.onrender.com/ai-project-risk-register/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Project Risk Register: Record Dependencies</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI project risk register often lists the same underlying problem three times under different names. You will merge two fictional entries that share a cause, assign one accountable owner, and write the closure test that proves the risk is gone.</p>
+<p>If you're merging duplicate risks into one dependency with a single accountable owner, Paloren outlines <a href="https://paloren.ai">the AI delivery work it offers</a> on its site.</p>
+<h2>Two logs, one cause</h2>
+<p>The details are invented. An implementation coordinator keeps one log for the integration workstream and another for the training workstream. Both were written on the same Monday.</p>
+<pre><code>Integration log:  R4  "We have no sample export,
+                  so mapping cannot be tested."
+Training log:     R9  "Trainers cannot rehearse without
+                  realistic examples."</code></pre>
+<p>They look unrelated, since one is about testing and the other about teaching. Ask what each is waiting for. Both are waiting for the same thing: a sample export of case records that the data owner has not released.</p>
+<h2>Merge into one entry</h2>
+<p>Create a single dependency and link the two effects to it. Keep the original risk numbers so earlier conversations can still be found.</p>
+<table>
+<thead>
+<tr><th>Field</th><th>Entry</th></tr>
+</thead>
+<tbody>
+<tr><td>Risk ID</td><td>R4 (absorbs R9)</td></tr>
+<tr><td>Cause</td><td>Sample export of case records not yet released by the data owner</td></tr>
+<tr><td>Effect 1</td><td>Integration mapping cannot be tested</td></tr>
+<tr><td>Effect 2</td><td>Trainers cannot prepare realistic exercises</td></tr>
+<tr><td>Likelihood</td><td>Medium, the request has been open for six days</td></tr>
+<tr><td>Impact</td><td>High, two workstreams are held</td></tr>
+<tr><td>Accountable owner</td><td>Programme lead</td></tr>
+<tr><td>Response owner</td><td>Data owner, with deadline Thursday</td></tr>
+<tr><td>Fallback</td><td>Use a reduced export with identifiers removed, agreed by the privacy reviewer</td></tr>
+<tr><td>Status</td><td>Open</td></tr>
+</tbody>
+</table>
+<p>One cause, one accountable person, two named effects. The programme lead does not do the work. They are the person who answers the question "is this moving".</p>
+<h2>Why accountable and response owners differ</h2>
+<p>The data owner can release the export. They cannot decide whether the project should accept a reduced one, which affects scope. Keep both roles on the entry so the decision does not stall when the first owner is on leave.</p>
+<h2>The closure test</h2>
+<p>A risk is not closed because someone says the export arrived. Write the test in advance.</p>
+<ol>
+<li>The export is in the agreed location and its record count matches the request.</li>
+<li>The integration lead has run one mapping test with it and recorded the outcome.</li>
+<li>A trainer has built at least one exercise from it and a colleague has completed it.</li>
+<li>Both effect lines in the register are updated to "cleared" with a date.</li>
+</ol>
+<p>Only when all four hold does the status change to Closed. If the export arrives but the trainers find it lacks the field they need, effect 2 stays open and the risk stays open.</p>
+<h2>Checklist for any register</h2>
+<ul>
+<li>Each entry names one cause. If two entries share a cause, they are merged or explicitly linked.</li>
+<li>Every open risk has an accountable owner who is a role, and a response owner with a date.</li>
+<li>A fallback is written down before it is needed.</li>
+<li>Closure requires evidence that each downstream effect can proceed, and the register shows which evidence.</li>
+</ul>
+<h2>Try the opposite problem</h2>
+<p>For a second run, give a reviewer one entry that is really two: "data is poor and the model is slow". Ask them to split it into two risks with different owners and different fallbacks. Merging and splitting are the same skill: finding the true unit of cause. A reviewer who does both without prompting understands the register.</p>
+<h2>About Paloren</h2>
+<p>Paloren offers AI implementation, automation and CRM integration. Open the <a href="https://paloren.ai">publisher page</a>.</p>
+</article></main>
+</body>
+</html>
