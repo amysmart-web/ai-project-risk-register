@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Risk Scenario Scoring: Rank Recovery Risks</title>
+<meta name="description" content="Use the Map mismatch and Stale totals examples to prepare a ranked risk register and give the steering chair a release decision.">
+<link rel="canonical" href="https://ai-project-risk-register.onrender.com/ai-risk-scenario-scoring/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Risk Scenario Scoring: Rank Recovery Risks</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>This fictional exercise follows the programme steering group through three changes awaiting a launch decision. Suppose identity mapping stalls, stale totals circulate, and rollback loses corrections. The outcome goes into a ranked risk register for the steering chair.</p>
+<p>Paloren gives the programme steering group context through <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>What evidence does the steering chair need?</h2>
+<p>Give the steering group three short risk cards before choosing launch tests. The cards describe exposure of staged workspaces, publication of old totals and loss of corrections during a rollback. Use the same time horizon for all three: the first release window through the end of the following shift. Ask what the group could reasonably detect, contain and restore within that window.</p>
+<p>Start with impact. Score the direct effect if the staged failure occurs. Record who or what is affected and why, with separate evidence for the speed of recovery. The scale below is designed for a rehearsal prioritization decision. The chair can use separate reviews to estimate probability and decide whether to ship.</p>
+<h2>Where does Stale totals change the decision?</h2>
+<p>The mapping error routes eleven staged identities to the wrong workspace. It scores three because access boundaries are affected. In the workbook case the old figures circulate as today’s, so someone must retract and replace an internal decision aid. That scores two. The rollback case also scores three, because restoration leaves six corrections missing from operating records.</p>
+
+<p>Score consequence on a three-point scale. Give one point when the error is contained in the exercise workspace, two when staff must retract an internal decision or report, and three when access or the integrity of operating records is affected. Rank by consequence first. When consequences tie, rank the case requiring manual reconstruction above the one with a verified restore path.</p><table>
+<thead>
+<tr><th>Programme risk</th><th>Consequence</th><th>Recoverability</th><th>Order</th></tr>
+</thead>
+<tbody>
+<tr><td>Rollback loses corrections</td><td>3</td><td>Six staged corrections need manual reconstruction</td><td>1</td></tr>
+<tr><td>Map mismatch</td><td>3</td><td>Restore the verified map and retest permissions</td><td>2</td></tr>
+<tr><td>Stale totals</td><td>2</td><td>Issue the corrected workbook and retract the old version</td><td>3</td></tr>
+</tbody>
+</table>
+<p>To break the tie, ask the two owners to show recovery evidence. The mapping owner has a verified snapshot and can name the permission checks that follow reload. The rollback owner has the original corrections but needs to reapply each one manually. Put rollback rehearsal first because restoring the prior release alone leaves records to reconstruct.</p>
+<p>Avoid counting recovery twice. Keep the two consequence scores at three after comparing the recovery paths. If the rollback owner later demonstrates a restore that correctly preserves all six corrections, update the recoverability field and revisit the ordering. The direct consequence score still reflects what could happen if the failure occurs.</p>
+<p>The chair schedules rollback rehearsal first and permission recovery second. Both risks score three, but only the permission mapping has a verified restoration path. The workbook correction stays third because the downstream consequence in this example is retracting an internal report.</p>
+<section class="panel takeaways">
+<h2>What to record for each risk</h2>
+<ul><li>Describe the likely operational consequence in one sentence and identify the threshold it meets on the scale.</li><li>Attach evidence for recovering from the failure. Quote the verified restore path or name the recovery step the team has yet to test.</li><li>Record the resolution of the tie, including what would lead the chair to change the order. The exposure and recovery notes should both remain visible.</li></ul>
+</section>
+<section class="panel action">
+<h2>Put a ranked risk register to use</h2>
+<p>Review the ranked register before reserving rehearsal time. Put the rollback exercise first, then the access mapping rehearsal, then the stale-total exercise. Assign a reviewer to check the recovery evidence on each card. If the two highest scores still tie after the rehearsals, ask the chair to record which case would leave the team with less time to intervene.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation services</a>.</p>
+</article></main>
+</body>
+</html>
